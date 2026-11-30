@@ -167,7 +167,7 @@ export function Dashboard() {
   return (
     <div className="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
       <div className="row h-100">
-        <div className="col-12 pt-2">
+        <div className="col-10 pt-2">
           <div className="card text-white mb-3" id="main-card">
             <div className="card-header fui sub-title">LAST PLAYED CHARACTER</div>
             <div
@@ -180,6 +180,9 @@ export function Dashboard() {
               }}
             ></div>
           </div>
+        </div>
+        <div className="col-2 pt-2">
+          <div id="owAd"></div>
         </div>
       </div>
     </div>

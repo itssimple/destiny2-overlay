@@ -10,21 +10,6 @@ const eventEmitter = backgroundWindow.eventEmitter;
 eventEmitter.addEventListener("game-launched", function (game) {});
 eventEmitter.addEventListener("game-exited", function () {});
 
-var overwolfAdvertiseObject = null;
-var overwolfAdvertiseInitialized = false;
-
-function onOwAdReady() {
-  if (typeof OwAd === "undefined") {
-    document.getElementById("adContainer").style.display = "none";
-    return;
-  }
-
-  overwolfAdvertiseObject = new OwAd(document.getElementById("ow_ad"));
-  overwolfAdvertiseObject.addEventListener("ow_internal_rendered", () => {
-    overwolfAdvertiseInitialized = true;
-  });
-}
-
 function downloadUpdate() {
   log("UPDATE", "User clicked the 'Update available!' text");
   eventEmitter.emit("download-update");
