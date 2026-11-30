@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [9.1.0](https://github.com/itssimple/destiny2-overlay/compare/v1.8.4...v9.1.0) (2026-11-30)
+
+
+### Features
+
+* Added ads ([7053474](https://github.com/itssimple/destiny2-overlay/commit/705347458d2ce1a3ae08d0089677be055bfc2260))
+
 ### [1.8.4](https://github.com/itssimple/destiny2-overlay/compare/v1.8.3...v1.8.4) (2022-10-13)
 
 
