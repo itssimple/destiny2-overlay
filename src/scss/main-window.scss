@@ -43,11 +43,10 @@
   max-height: 575px;
 }
 
-#adContainer .card-body {
+#owAd {
   background-color: black;
   background-image: url(../../images/ads_placeholder_bg.png);
-  width: 400px;
-  height: 300px;
-  padding: 0;
-  margin-left: 10px;
+  background-position: center center;
+  background-size: contain;
+  background-repeat: no-repeat;
 }

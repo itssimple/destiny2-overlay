@@ -1,6 +1,6 @@
 {
   "name": "overwolf-destiny2-overlay",
-  "version": "1.8.4",
+  "version": "9.0.1",
   "repository": "https://github.com/itssimple/destiny2-overlay.git",
   "author": "Chris Gårdenberg <webmaster@itssimple.se>",
   "license": "MIT",
@@ -10,7 +10,7 @@
   "devDependencies": {
     "@babel/preset-env": "^7.16.11",
     "@babel/preset-react": "^7.16.7",
-    "@overwolf/types": "^3.17.0",
+    "@overwolf/types": "^3.51.1",
     "@types/react": "^17.0.41",
     "@types/react-dom": "^17.0.14",
     "gulp": "^4.0.2",

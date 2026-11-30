@@ -15,6 +15,26 @@
     <script type="text/javascript" src="../../scripts/jquery.min.js" ></script>
     <script type="text/javascript" src="../../scripts/bootstrap.min.js" ></script>
     <script type="module" src="../scripts/react/MainWindow.js" ></script>
-    <!--<script src="https://content.overwolf.com/libs/ads/latest/owads.min.js" async onload="onOwAdReady()"></script>-->
+    <script src="https://content.overwolf.com/libs/ads/latest/owads.min.js" async onerror="onAdsSDKNotLoaded()" onload="onAdsSDKReady()"></script>
+<script>
+    // Reached if the SDK's script failed to load (took too long, couldn't be found, etc)
+    function onAdsSDKNotLoaded() {
+        // If this happens, it is up to the app to decide how to proceed.
+        console.error("Couldn't load owads.min.js!");
+    }
+
+    function onAdsSDKReady() {
+        if (!OwAd) {
+            // Reached if the SDK's script failed to properly load.
+            // If this happens, it is up to the app to decide how to proceed.
+            // onAdsSDKNotLoaded();
+            return;
+        }
+        // Reached if the script loaded properly.
+        // You can now create however many ad containers you need for this window, granted that they follow the implementation guidelines.
+        let adContainer = new OwAd(document.getElementById('owAd'), { size: [{ width: 160, height: 600 }] });
+    }
+
+</script>
   </body>
 </html>

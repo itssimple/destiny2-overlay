@@ -1054,10 +1054,10 @@
     node-gyp "^7.1.0"
     read-package-json-fast "^2.0.1"
 
-"@overwolf/types@^3.17.0":
-  version "3.17.0"
-  resolved "https://registry.yarnpkg.com/@overwolf/types/-/types-3.17.0.tgz#5ccd0698428264f75e085a253e5604cf53667cbd"
-  integrity sha512-upmYhP+uIkWFiVYLnkCVfMFyWDrVthHYpI0nuOOG3rVXf5wnTz366TOqcjyFy1VWdbHMIl2kwHBdPDdiRiOxXw==
+"@overwolf/types@^3.51.1":
+  version "3.51.1"
+  resolved "https://registry.yarnpkg.com/@overwolf/types/-/types-3.51.1.tgz#0d0d9f0235937ceeec3c21fb6a1419ac829765b8"
+  integrity sha512-G8Oj/6+J2ShlARxMG6m0vX8oQNnODe/pcqeO2BE2fgh0GLAv2XqsdOCA3IRutffaLPT3DgF8uNNHpgxTPZqiRQ==
 
 "@rollup/plugin-commonjs@^16.0.0":
   version "16.0.0"

@@ -98,6 +98,25 @@ function gameInfoUpdated(game) {
   }
 }
 
+overwolf.extensions.onAppLaunchTriggered.removeListener(openWindow);
+overwolf.games.onGameLaunched.removeListener(gameLaunched);
+overwolf.games.onGameInfoUpdated.removeListener(gameInfoUpdated);
+
+overwolf.extensions.onAppLaunchTriggered.addListener(openWindow);
+overwolf.games.onGameLaunched.addListener(gameLaunched);
+overwolf.games.onGameInfoUpdated.addListener(gameInfoUpdated);
+
+overwolf.settings.hotkeys.onPressed.addListener((event) => {
+  console.log(event);
+  if (event && event.name) {
+    switch (event.name) {
+      case "toggle_Destiny2_Overlay":
+        toggleOverlay();
+        break;
+    }
+  }
+});
+
 function openLoadingWindow() {
   overwolf.windows.obtainDeclaredWindow("loadingWindow", (result) => {
     if (!result.success) {
@@ -183,24 +202,6 @@ async function initializeDatabase() {
       log("INIT:LAUNCHREASON", location.search);
 
       firstLaunch = false;
-
-      overwolf.extensions.onAppLaunchTriggered.removeListener(openWindow);
-      overwolf.games.onGameLaunched.removeListener(gameLaunched);
-      overwolf.games.onGameInfoUpdated.removeListener(gameInfoUpdated);
-
-      overwolf.extensions.onAppLaunchTriggered.addListener(openWindow);
-      overwolf.games.onGameLaunched.addListener(gameLaunched);
-      overwolf.games.onGameInfoUpdated.addListener(gameInfoUpdated);
-
-      overwolf.settings.hotkeys.onPressed.addListener((event) => {
-        if (event && event.name) {
-          switch (event.name) {
-            case "toggle_Destiny2_Overlay":
-              toggleOverlay();
-              break;
-          }
-        }
-      });
 
       window.eventEmitter.addEventListener("game-launched", function (gameInfo) {
         log("EVENT:GAME-LAUNCHED", gameInfo);
@@ -431,6 +432,7 @@ async function initializeDatabase() {
           try {
             await destinyApiClient.loadCharacterHistory(
               lastPlayed.characterInfo.membershipId,
+              lastPlayed.characterInfo.membershipType,
               lastPlayed.characterInfo.characterId
             );
           } catch (e) {}

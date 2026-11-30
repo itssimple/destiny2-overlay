@@ -73,7 +73,7 @@ export class DestinyApiClient {
   getTrackableData: (forceRefresh?: boolean) => Promise<any[]>;
   getManifest: () => Promise<{ Response: any } | null>;
   loadDataFromStorage: () => Promise<void>;
-  loadCharacterHistory: (membershipId: string, characterId: string) => Promise<void>;
+  loadCharacterHistory: (membershipId: string, membershipType: number, characterId: string) => Promise<void>;
 
   constructor(d2ApiClient: any) {
     log("D2API", "Initializing Destiny Api Client");
@@ -826,8 +826,17 @@ export class DestinyApiClient {
       }
 
       let seasonDefinition = self.destinyDataDefinition.DestinySeasonDefinition[namedObject.profile.currentSeasonHash];
+
+      let currentSeasonPass = seasonDefinition.seasonPassList.find(
+        (i: any) =>
+          new Date() < new Date(Date.parse(i.seasonPassEndDate)) &&
+          new Date() >= new Date(Date.parse(i.seasonPassStartDate))
+      );
+
       let seasonPassDefinition =
-        self.destinyDataDefinition.DestinySeasonPassDefinition[seasonDefinition.seasonPassHash];
+        self.destinyDataDefinition.DestinySeasonPassDefinition[
+          currentSeasonPass.seasonPassHash
+        ];
 
       let trackableDataItems: GoalDataItem[] = [];
 
@@ -897,7 +906,7 @@ export class DestinyApiClient {
       }
     };
 
-    this.loadCharacterHistory = async function (membershipId, characterId) {
+    this.loadCharacterHistory = async function (membershipId, membershipType, characterId) {
       await refreshTokenIfExpired();
 
       log("CHARACTER-HISTORY", "Loading character history");
@@ -920,7 +929,7 @@ export class DestinyApiClient {
 
         while (savedAmount > 0) {
           await refreshTokenIfExpired();
-          let historyActivityUrl = `https://www.bungie.net/Platform/Destiny2/-1/Account/${membershipId}/Character/${characterId}/Stats/Activities?count=${maxActivitiesPerFetch}&page=${page}`;
+          let historyActivityUrl = `https://www.bungie.net/Platform/Destiny2/${membershipType}/Account/${membershipId}/Character/${characterId}/Stats/Activities?count=${maxActivitiesPerFetch}&page=${page}`;
           savedAmount = 0;
           log("CHARACTER-HISTORY", `Loading page ${page} (${historyActivityUrl})`);
           var history = await pluginClient.GET(historyActivityUrl, await getUserToken());

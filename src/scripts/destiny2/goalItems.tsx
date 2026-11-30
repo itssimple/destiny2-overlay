@@ -69,13 +69,23 @@ export class Destiny2Goals {
      */
     const destinyBaseUrl = "https://www.bungie.net";
 
-    this.getSeasonRankData = function (namedObject, seasonDefinition, seasonPassDefinition): SeasonRankData {
-      let seasonPassData = namedObject.characterProgression.progressions[seasonDefinition.seasonPassProgressionHash];
+this.getSeasonRankData = function (
+      namedObject,
+      seasonDefinition,
+      seasonPassDefinition
+    ): SeasonRankData {
+      let seasonPassData =
+        namedObject.characterProgression.progressions[
+          seasonPassDefinition.rewardProgressionHash
+        ];
       let seasonPassProgressionData =
-        namedObject.characterProgression.progressions[seasonPassDefinition.prestigeProgressionHash];
+        namedObject.characterProgression.progressions[
+          seasonPassDefinition.prestigeProgressionHash
+        ];
 
       let seasonArtifactData =
-        destinyApiClient.destinyDataDefinition.DestinyInventoryItemDefinition[seasonDefinition.artifactItemHash];
+        destinyApiClient.destinyDataDefinition
+          .DestinyInventoryItemDefinition[seasonDefinition.artifactItemHash];
 
       let seasonRank = seasonPassData.level;
       let nextLevelAt = seasonPassData.nextLevelAt;
